@@ -7,6 +7,8 @@ STANDART_DEFENCE = 10
 STANDART_SPECIAL = 80
 
 
+
+
 class Character:
 
     MIN_ATTACK = 0
@@ -14,10 +16,10 @@ class Character:
     MIN_DEFENCE = 0
     MAX_DEFENCE = 0
     SPECIAL_STRING = ''
+    APPROVE_CHOICE = ''
 
     def __init__(self, name):
         self.name = name
-
 
     def attack(self):
         return f'{self.name} нанес противнику урон, равный {STANDART_ATTACK + randint(self.MIN_ATTACK, self.MAX_ATTACK)}'
@@ -29,6 +31,8 @@ class Character:
         return f'{self.name} применил специальное умение {self.SPECIAL_STRING}'
 
 
+
+
 class Warrior(Character):
     MIN_ATTACK = 3
     MAX_ATTACK = 5
@@ -36,13 +40,14 @@ class Warrior(Character):
     MAX_DEFENCE = 25
     SPECIAL_STRING = f'Атака {STANDART_ATTACK + 40}'
 
+
 class Mage(Character):
     MIN_DEFENCE = 5
     MAX_DEFENCE = 10
     MIN_ATTACK = 6
     MAX_ATTACK = 15
     SPECIAL_STRING = f'Выносливость {STANDART_SPECIAL + 25}'
-
+    
 
 class Healer(Character):
     MIN_DEFENCE = 3
@@ -52,13 +57,33 @@ class Healer(Character):
     SPECIAL_STRING = f'Защита {STANDART_DEFENCE + 30}'
 
 
+CLASSES = {'warrior': Warrior, 'mage': Mage, 'healer': Healer}
+
+
+def choice_char_class():
+    while True:
+        choice = input('Введи название персонажа, за которого хочешь играть '
+                       '(warrior / mage / healer): ')
+        char_class = CLASSES.get(choice)
+        if char_class is Warrior:
+            print('Воитель — дерзкий воин ближнего боя. '
+                  'Сильный, выносливый и отважный.')
+        elif char_class is Mage:
+            print('Маг — находчивый воин дальнего боя. '
+                  'Обладает высоким интеллектом.')
+        elif char_class is Healer:
+            print('Лекарь — могущественный заклинатель. '
+                  'Черпает силы из природы, веры и духов.')
+
+        return char_class
+
+
 healer = Healer('Никита')
 warrior = Warrior('Павел')
-print(warrior)
 mage = Mage('Артур')
-print(warrior.special())
-print(mage.special())
-print(healer.special())
+char = choice_char_class()
+
+
 
 
 # def attack(char_name, char_class) -> str:
