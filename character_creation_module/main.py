@@ -18,8 +18,12 @@ class Character:
     SPECIAL_STRING = ''
     APPROVE_CHOICE = ''
     STRING = ''
+<<<<<<< HEAD
     STRING_TRAINING = ''
     
+=======
+
+>>>>>>> d27a84fde0c1b7f5b69e758a04fffa8026d714d9
     def __init__(self, name):
         self.name = name
 
@@ -41,10 +45,16 @@ class Warrior(Character):
     MIN_DEFENCE = 15
     MAX_DEFENCE = 25
     SPECIAL_STRING = f'Атака {STANDART_ATTACK + 40}'
+<<<<<<< HEAD
     STRING = (f'Воитель — дерзкий воин ближнего боя. '
                   'Сильный, выносливый и отважный.')
     STRING_TRAINING = f'ты Воитель — отличный боец ближнего боя.'
     
+=======
+    STRING = f'Воитель — дерзкий воин ближнего боя. Сильный, выносливый и отважный.'
+               
+
+>>>>>>> d27a84fde0c1b7f5b69e758a04fffa8026d714d9
 
 class Mage(Character):
     MIN_DEFENCE = 5
@@ -62,17 +72,31 @@ class Healer(Character):
     MIN_ATTACK = 4
     MAX_ATTACK = 10
     SPECIAL_STRING = f'Защита {STANDART_DEFENCE + 30}'
+<<<<<<< HEAD
     STRING = (f'Лекарь — могущественный заклинатель. '
                   'Черпает силы из природы, веры и духов.')
     STRING_TRAINING = f'ты Лекарь — чародей, способный исцелять раны.'
+=======
+
+
+def start_trainig(character):
+    commands = {'attack': character.attack, 'defence': character.defence, 'special': character.special}
+    cmd = None
+    while cmd != 'skip':
+        if cmd in commands:
+            print(commands[cmd]())
+    return f'Тренировка окончена'
+>>>>>>> d27a84fde0c1b7f5b69e758a04fffa8026d714d9
 
 
 def choice_char_class():
+    CLASSES = {'warrior': Warrior, 'mage': Mage, 'healer': Healer}
     while True:
         CLASSES = {'warrior': Warrior, 'mage': Mage, 'healer': Healer}
         choice = input('Введи название персонажа, за которого хочешь играть '
                        '(warrior / mage / healer): ')
         char_class = CLASSES.get(choice)
+<<<<<<< HEAD
         print(char_class.STRING)
         return char_class
 
@@ -101,20 +125,52 @@ def main() -> None:
     print('Приветствую тебя, искатель приключений!')
     print('Прежде чем начать игру...')
     char_name = input('...назови себя: ')
+=======
+        if char_class is Warrior:
+            return STRING
+        elif char_class is Mage:
+            print('Маг — находчивый воин дальнего боя. '
+                  'Обладает высоким интеллектом.')
+        elif char_class is Healer:
+            print('Лекарь — могущественный заклинатель. '
+                  'Черпает силы из природы, веры и духов.')
+
+        return char_class
+
+
+def main() -> None:
+    
+    print('Приветствую тебя, искатель приключений!')
+    print('Прежде чем начать игру...')
+    char_name: str = input('...назови себя: ')
+>>>>>>> d27a84fde0c1b7f5b69e758a04fffa8026d714d9
     print(f'Здравствуй, {char_name}! '
           'Сейчас твоя выносливость — 80, атака — 5 и защита — 10.')
     print('Ты можешь выбрать один из трёх путей силы:')
     print('Воитель, Маг, Лекарь')
+<<<<<<< HEAD
     char_class = choice_char_class()
     hero = char_class(char_name)
     print(start_training(hero, char_class))
 
 
 main()
+=======
+    char_class: str = choice_char_class()
+    hero = char_class(char_name)
+    print(start_training(hero))
+
+
+
+>>>>>>> d27a84fde0c1b7f5b69e758a04fffa8026d714d9
 
 # healer = Healer('Никита')
 # warrior = Warrior('Павел')
 # mage = Mage('Артур')
+<<<<<<< HEAD
+=======
+# start_trainig('attack')
+>>>>>>> d27a84fde0c1b7f5b69e758a04fffa8026d714d9
 # char = choice_char_class()
 
 
