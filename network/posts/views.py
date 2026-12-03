@@ -7,4 +7,5 @@ def index(request):
 def group_posts(request, group_name):
     return HttpResponse(f'Вы на странице группы {group_name}')
 
+
 # Create your views here.

@@ -19,7 +19,6 @@ class InfoMessage():
 class Training:
 
     def __init__(self, action, duration, weight):
-
         self.action = action
         self.duration = duration
         self.weight = weight
@@ -93,6 +92,7 @@ class Swimming(Training):
         return ((self.get_mean_speed() + self.CALORIES_SPEED_SHIFT)
                 * self.CALORIES_MULTIPLIER * self.weight * self.duration)
 
+
 def read_package(workout_type, data):
     workout_types = {
         'SWM': Swimming,
@@ -100,6 +100,7 @@ def read_package(workout_type, data):
         'WLK': SportsWalking,
     }
     return workout_types[workout_type](*data)
+
 
 def main(training):
     info = training.show_training_info()
