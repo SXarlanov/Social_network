@@ -1,6 +1,7 @@
+html
 <!DOCTYPE html>
-<html>
-  <head>
+<html lang="ru">
+<head>
     <meta charset="utf-8">
     <meta name="description" content="Краткое описание страницы">
     <title>Заголовок для отображения в названии вкладки</title>
@@ -11,31 +12,40 @@
     <link rel="manifest" href="/site.webmanifest">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#ffffff">
-    <link 
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" 
-        rel="stylesheet"
-        integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" 
-        crossorigin="anonymous">
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .my_style {
-        background: #34ac62;
+            background: #34ac62;
         }
-  </style>
-  </head>
-<div class="card col-6">
-  <h5 class="card-header">Аксентий Поприщин</h5>  
-  <div class="card-body">
-    <h6 class="card-subtitle">43 апреля 2000 года</h6>
-    <p>
-      Сегодняшний день — есть день величайшего торжества!
-      В Испании есть король. Он отыскался. Этот король я.
-      Именно только сегодня об этом узнал я.
-    </p>
-    <a href="" class="btn btn-primary">Читать целиком</a>
-  </div>
+    </style>
+</head>
+<body style="background-image: url('https://foto.mos.ru/image-proxy/upload/resize_cache/iblock/f56/f5616fd6dcbb6061ff5fab111a1be5fb/800_800_1/189.%20Panoramy%20s%20ploshchadki%20_Vyshe%20tolko%20lyubov_.jpg');">
+
+<div class="max-w-md w-full bg-white/95 backdrop-blur-sm rounded-xl shadow-2xl overflow-hidden mb-8 border border-white/20">
+<div class="bg-slate-800/90 text-white px-6 py-4">
+<h5 class="text-xl font-bold m-5">Статья про рыбалку</h5>
 </div>
-<div class="row">
-    <div class="col-3" style="background: green;">Первый блок div</div>
-    <div class="col-3" style="background: yellow;">Второй блок div</div>
+<div class="px-6 py-5">
+<h6 class="text-gray-600 font-semibold mb-3">07.12.2026</h6>
+<p class="text-black-800 leading-relaxed mb-5">
+Рыбалка: тишина и азарт
+
+Рыбалка — это не просто добыча рыбы, а способ перезагрузиться. Для многих это медитация: плеск воды и тишина помогают забыть о городской суете.
+
+Но успех зависит не только от удачи. Нужно знать повадки рыб, выбирать правильные снасти и время (лучший клёв — на рассвете или закате). А ещё это отличный повод выбраться на природу с друзьями и приготовить уху на костре.
+
+Главное — соблюдать правила вылова и убирать за собой. Тогда отдых у воды подарит спокойствие и вдохновение, которых так не хватает в городе.
+</p>
+<a href="#" class="inline-block bg-blue-600 text-white px-5 py-2 rounded-md hover:bg-blue-700 transition-colors shadow-md">
+Читать целиком
+</a>
 </div>
+<div class="flex flex-wrap gap-4 justify-center max-w-2xl w-full">
+<div class="w-1/3 md:w-1/4 bg-green-500/90 backdrop-blur-sm text-white p-4 rounded-lg shadow-xl text-center font-semibold border border-white/20">
+Лайки
+</div>
+<div class="w-1/3 md:w-1/4 bg-yellow-400/90 backdrop-blur-sm text-gray-900 p-4 rounded-lg shadow-xl text-center font-semibold border border-white/20">
+Подписка
+</div>
+</body>
 </html>
