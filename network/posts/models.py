@@ -6,9 +6,22 @@ User = get_user_model()
 
 class Post(models.Model):
     text = models.TextField()
+    group = models.ForeignKey(blank=True, null=True, on_delete=models.CASCADE)
     pub_date = models.DateTimeField(auto_now_add=True)
     author = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
         related_name='posts'
     )
+
+    def __str__(self):
+        return self.text[:20]
+
+
+class Group(models.Model):
+    title = models.CharField()
+    slug = models.CharField(max_length=20)
+    description = models.TextField()
+
+    def __str__(self):
+        return self.titile

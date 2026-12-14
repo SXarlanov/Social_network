@@ -20,3 +20,5 @@
 # {{ var_dict.key }} — обращение к ключу вложенного словаря
 # {{ var_instance.attribute }} — обращение к свойству или методу класса
 # {{ var_list.0 }} — обращение к элементу списка
+    #                 шаблон куда передается
+    # return render(request, 'posts/index.html', context)
