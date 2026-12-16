@@ -8,16 +8,18 @@ def index(request):
     # отсортированных по полю pub_date по убыванию (от больших значений к меньшим)
     posts = Post.objects.order_by('-pub_date')[:10]
     # В словаре context отправляем информацию в шаблон
-    context = {
+    contexr = {
         'posts': posts,
     }
-    return render(request, 'posts/index.html', context)
+    return render(request, 'posts/index.html', contexr)
 
 
-def group_posts(request, group_name):
-    return HttpResponse(f'Вы на странице группы {group_name}')
-
-
+def group_posts(request):
+    posts = Post.objects.order_by('-pub_date')[:10]
+    contexr = {
+        'group_name': posts,
+    }
+    return render(request, 'group_name/all_groups', contexr)
 
 
 # Create your views here.

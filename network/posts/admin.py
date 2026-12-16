@@ -12,7 +12,7 @@ class PostAdmin(admin.ModelAdmin):
     # Добавляем возможность фильтрации по дате
     list_filter = ('pub_date',)
     empty_value_display = 'пусто'
-    list_editable = ('group')
+    list_editable = ('group',)
 
 
-admin.site.register(Post, PostAdmin, Group)
+admin.site.register(Post, Group, PostAdmin)
