@@ -6,7 +6,11 @@ User = get_user_model()
 
 class Post(models.Model):
     text = models.TextField()
-    group = models.ForeignKey(blank=True, null=True, on_delete=models.CASCADE)
+    group = models.ForeignKey(
+        blank=True,
+        null=True,
+        on_delete=models.CASCADE
+        )
     pub_date = models.DateTimeField(auto_now_add=True)
     author = models.ForeignKey(
         User,
