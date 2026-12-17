@@ -10,7 +10,7 @@ class Group(models.Model):
     description = models.TextField()
 
     def __str__(self):
-        return self.titile
+        return self.title
 
 
 class Post(models.Model):
@@ -19,7 +19,8 @@ class Post(models.Model):
         Group,
         blank=True,
         null=True,
-        on_delete=models.CASCADE
+        on_delete=models.CASCADE,
+        related_name='group_posts'
         )
     pub_date = models.DateTimeField(auto_now_add=True)
     author = models.ForeignKey(
