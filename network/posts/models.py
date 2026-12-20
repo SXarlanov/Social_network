@@ -1,5 +1,8 @@
 from django.db import models
 from django.contrib.auth import get_user_model
+import datetime
+START_DATE = datetime.date(1854, 7, 7)
+END_TIME = datetime.date(1854, 7, 24)
 
 User = get_user_model()
 
