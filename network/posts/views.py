@@ -6,8 +6,8 @@ import datetime
 
 User = get_user_model()
 
-START_DATE = datetime.date(1854, 7, 7)
-END_DATE = datetime.date(1854, 7, 24)
+start_date = datetime.date(1854, 7, 7)
+end_date = datetime.date(1854, 7, 24)
 
 
 def index(request):
@@ -17,8 +17,8 @@ def index(request):
     posts = Post.objects.filter(
             author__username='leo',
             text__icontains='утро',
-            pub_date__gte=START_DATE,
-            pub_date__lte=END_DATE,
+            pub_date__gte=start_date,
+            pub_date__lte=end_date,
         ).order_by('-pub_date')[:10]
     # В словаре context отправляем информацию в шаблон
     context = {
