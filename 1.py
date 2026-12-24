@@ -22,3 +22,7 @@ class PostAdmin(admin.ModelAdmin):
     list_display = ('title', 'date', 'artist', 'genre') 
     list_filter = ('date', 'genre')
     empty_value_display = 'пусто'
+
+
+
+posts = Posts.objects.select_related(User)

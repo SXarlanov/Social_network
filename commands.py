@@ -22,3 +22,4 @@
 # {{ var_list.0 }} — обращение к элементу списка
     #                 шаблон куда передается
     # return render(request, 'posts/index.html', context)
+# python manage.py startapp users создаст папку юзерс со всеми шаблонами

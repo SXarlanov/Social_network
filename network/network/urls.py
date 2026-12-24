@@ -16,10 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-# from posts.urls import urlpatterns
+from posts.urls import urlpatterns
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('auth/', include('users.urls', namespace='users')),
+    path('auth/', include('django.contrib.auth.urls')),
     path('', include('posts.urls', namespace='posts'))
+    
 ]

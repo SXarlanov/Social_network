@@ -1,3 +1,15 @@
+<form class="form-inline" action="/">
+                  <div class="form-row">
+                  <input name="q" class="form-control form-control-sm" style="background-color:lightskyblue" type="search"
+                    placeholder="Поиск" {% if keyword %}value="{{ keyword }}"{% endif %}>
+                  <!--<button class="btn" type="submit">Найти</button>-->
+                  </div>
+                </form>
+    <form method="post" action="{% url 'posts:index' %}">
+  {{ form.as_p }}
+  {% csrf_token %}
+  <input type="submit" value="Отправить">
+</form>            
 {% for post in posts %}
   <ul>
     <li>
